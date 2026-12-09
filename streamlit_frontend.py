@@ -63,9 +63,12 @@ for thread_id in st.session_state['chat_threads'][::-1]:
 
         st.session_state['message_history'] = temp_messages
  if st.session_state['message_history']:
-    chat_name = st.session_state['message_history'][0]['content']
-    st.sidebar.text(chat_name[:30])
+     
+     
+     chat_name = st.session_state['message_history'][0]['content']
+     st.sidebar.text(chat_name[:30])
 else:
+    
     st.sidebar.text("New Chat")     
 
 
