@@ -22,7 +22,6 @@ def load_conversation(thread_id):
     return chatbot.get_state(config={'configurable': {'thread_id': thread_id}}).values['messages']
     
 
-CONFIG = {'configurable': {'thread_id': st.session_state['thread_id']}}
 
 if 'messages_history' not in st.session_state:
     st.session_state['messages_history'] = []
