@@ -10,7 +10,7 @@ if 'messages_history' not in st.session_state:
 
 
 for messages in st.session_state['messages_history']:
-    with st.chat_messages(messages['role']):
+    with st.chat_message(messages['role']):
         st.text(messages['content'])
 
 
@@ -21,9 +21,9 @@ if user_input:
 
     
     st.session_state['messages_history'].append({'role': 'user', 'content': user_input})
-    with st.chat_messages('user'):
+    with st.chat_message('user'):
         st.text(user_input)
-    with st.chat_messages('assistant'):
+    with st.chat_message('assistant'):
         
         ai_message = st.write_stream(
             messages_chunk.content for messages_chunk, metadata in chatbot.stream(
