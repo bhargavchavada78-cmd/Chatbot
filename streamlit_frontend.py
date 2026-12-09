@@ -23,11 +23,11 @@ if user_input:
     st.session_state['message_history'].append({'role': 'user', 'content': user_input})
     with st.chat_message('user'):
         st.text(user_input)
-    with st.chat_massage('assistant'):
+    with st.chat_message('assistant'):
         
-        ai_massage = st.write_stream(
-            massage_chunk.content for massage_chunk, metadata in chatbot.stream(
-                {'massage':[HumanMessage(content=user_input)]},
+        ai_message = st.write_stream(
+            message_chunk.content for message_chunk, metadata in chatbot.stream(
+                {'message':[HumanMessage(content=user_input)]},
                 config = {'configurable' : {'thread_id': 'thread-1'}},
                 stream_mod = 'message'
             )
