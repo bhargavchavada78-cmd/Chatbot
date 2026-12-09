@@ -97,7 +97,7 @@ if user_input:
             if messages_chunk.content
         )
 
-    st.session_state['messages_history'].append({
+    st.session_state['message_history'].append({
         'role': 'assistant',
         'content': ai_messages
     })
