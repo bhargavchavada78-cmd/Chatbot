@@ -86,7 +86,7 @@ if user_input:
         
         
         
-        chat_name = st.session_state['messages_history'][0]['content']
+        chat_name = st.session_state['message_history'][0]['content']
         st.sidebar.text(chat_name[:30])
     else:
         
