@@ -82,6 +82,16 @@ if user_input:
 
     CONFIG = {'configurable': {'thread_id': st.session_state['thread_id']}}
 
+    if st.session_state['message_history']:
+        
+        
+        
+        chat_name = st.session_state['messages_history'][0]['content']
+        st.sidebar.text(chat_name[:30])
+    else:
+        
+        st.sidebar.text("New Chat")
+
     with st.chat_message('user'):
         st.write(user_input)
 
