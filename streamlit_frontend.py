@@ -16,7 +16,7 @@ def reset_chat():
 
 def add_thread(thread_id):
     if thread_id not in st.session_state['chat_thread']:
-        st.session_state['chat_thread']append(thread_id)
+        st.session_state['chat_thread'].append(thread_id)
 
 def load_conversation(thread_id):
     return chatbot.get_state(config={'configurable': {'thread_id': thread_id}}).values['messages']
