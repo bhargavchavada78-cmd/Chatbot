@@ -25,7 +25,7 @@ if user_input:
         st.text(user_input)
     with st.chat_message('assistant'):
         
-        ai_message = st.write_stream(
+        ai_messages = st.write_stream(
             messages_chunk.content for messages_chunk, metadata in chatbot.stream(
                 {'messages':[HumanMessage(content=user_input)]},
                 config = {'configurable' : {'thread_id': 'thread-1'}},
