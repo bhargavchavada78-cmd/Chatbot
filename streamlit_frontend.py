@@ -1,4 +1,15 @@
 import streamlit as st
+import os
+
+os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+
+os.environ["LANGSMITH_TRACING"] = "true"
+os.environ["LANGSMITH_ENDPOINT"] = st.secrets["LANGSMITH_ENDPOINT"]
+os.environ["LANGSMITH_API_KEY"] = st.secrets["LANGSMITH_API_KEY"]
+os.environ["LANGSMITH_PROJECT"] = st.secrets["LANGSMITH_PROJECT"]
+
+from langgraph_backend import chatbot
+import streamlit as st
 from langgraph_backend import chatbot, retriev_all_thread
 from langchain_core.messages import HumanMessage, AIMessage
 import uuid
