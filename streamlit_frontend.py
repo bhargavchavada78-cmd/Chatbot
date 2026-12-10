@@ -17,6 +17,33 @@ try:
 except Exception as e:
     st.error(f"LangSmith Error: {e}")
 
+
+
+from langsmith import Client
+
+client = Client()
+
+if st.button("Check LangSmith Traces"):
+
+    projects = list(client.list_projects())
+
+    st.write("Projects found:")
+
+    for project in projects:
+        st.write(project.name)
+
+    runs = list(
+        client.list_runs(
+            project_name="Chatbot Project",
+            limit=5
+        )
+    )
+
+    st.write("Number of traces:", len(runs))
+
+    for run in runs:
+        st.write(run.name, run.run_type)
+
 from langsmith import traceable
 from langsmith.run_helpers import tracing_context
 
