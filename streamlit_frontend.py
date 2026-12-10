@@ -23,26 +23,21 @@ from langsmith import Client
 
 client = Client()
 
-if st.button("Check LangSmith Traces"):
+if st.button("Create / Check LangSmith Project"):
 
-    projects = list(client.list_projects())
-
-    st.write("Projects found:")
-
-    for project in projects:
-        st.write(project.name)
-
-    runs = list(
-        client.list_runs(
+    try:
+        project = client.create_project(
             project_name="Chatbot Project",
-            limit=5
+            upsert=True
         )
-    )
 
-    st.write("Number of traces:", len(runs))
+        st.success("Project created or already exists!")
 
-    for run in runs:
-        st.write(run.name, run.run_type)
+        st.write("Project name:", project.name)
+        st.write("Project ID:", str(project.id))
+
+    except Exception as e:
+        st.error(f"Error: {e}")
 
 from langsmith import traceable
 from langsmith.run_helpers import tracing_context
