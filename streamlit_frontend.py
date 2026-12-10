@@ -7,50 +7,6 @@ os.environ["LANGSMITH_TRACING"] = "true"
 os.environ["LANGSMITH_ENDPOINT"] = st.secrets["LANGSMITH_ENDPOINT"]
 os.environ["LANGSMITH_API_KEY"] = st.secrets["LANGSMITH_API_KEY"]
 os.environ["LANGSMITH_PROJECT"] = st.secrets["LANGSMITH_PROJECT"]
-from langsmith import Client
-
-client = Client()
-
-try:
-    print(client.info)
-    st.success("LangSmith connection successful")
-except Exception as e:
-    st.error(f"LangSmith Error: {e}")
-
-
-
-from langsmith import Client
-
-client = Client()
-
-if st.button("Create / Check LangSmith Project"):
-
-    try:
-        project = client.create_project(
-            project_name="Chatbot Project",
-            upsert=True
-        )
-
-        st.success("Project created or already exists!")
-
-        st.write("Project name:", project.name)
-        st.write("Project ID:", str(project.id))
-
-    except Exception as e:
-        st.error(f"Error: {e}")
-
-from langsmith import traceable
-from langsmith.run_helpers import tracing_context
-
-@traceable(name="My First Trace")
-def test_trace():
-    return "Tracing is working!"
-
-if st.button("Test LangSmith"):
-    with tracing_context(project_name="Chatbot Project"):
-        result = test_trace()
-
-    st.success(result)
 
 
 from langgraph_backend import chatbot
