@@ -18,15 +18,17 @@ except Exception as e:
     st.error(f"LangSmith Error: {e}")
 
 from langsmith import traceable
+from langsmith.run_helpers import tracing_context
 
 @traceable(name="My First Trace")
 def test_trace():
     return "Tracing is working!"
 
-if st.button("Test LangSmith Tracing"):
-    result = test_trace()
-    st.success(result)
+if st.button("Test LangSmith"):
+    with tracing_context(project_name="Chatbot Project"):
+        result = test_trace()
 
+    st.success(result)
 
 
 from langgraph_backend import chatbot
