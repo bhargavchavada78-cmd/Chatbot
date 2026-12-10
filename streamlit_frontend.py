@@ -16,6 +16,19 @@ try:
     st.success("LangSmith connection successful")
 except Exception as e:
     st.error(f"LangSmith Error: {e}")
+
+from langsmith import traceable
+
+@traceable(name="My First Trace")
+def test_trace():
+    return "Tracing is working!"
+
+if st.button("Test LangSmith Tracing"):
+    result = test_trace()
+    st.success(result)
+
+
+
 from langgraph_backend import chatbot
 import streamlit as st
 from langgraph_backend import chatbot, retriev_all_thread
