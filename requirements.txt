@@ -5,3 +5,6 @@ langchain-groq
 langgraph
 python-dotenv
 langgraph-checkpoint-sqlite
+python-dotenv
+langsmith
+langchain-groq
