@@ -16,9 +16,7 @@ from langchain_core.messages import HumanMessage, AIMessage
 import uuid
 
 # **************************************** utility functions *************************
-st.write("Groq key:", bool(os.environ.get("GROQ_API_KEY")))
-st.write("LangSmith key:", bool(os.environ.get("LANGSMITH_API_KEY")))
-st.write("Tracing:", os.environ.get("LANGSMITH_TRACING"))
+
 def generate_thread_id():
     thread_id = uuid.uuid4()
     return thread_id
