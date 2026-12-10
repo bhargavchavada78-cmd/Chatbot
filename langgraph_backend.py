@@ -40,7 +40,7 @@ chatbot = graph.compile(checkpointer=checkpointer)
 
 def retriev_all_thread():
     all_threads = set()
-    for chackpoint in checkpointer.list(None):
+    for checkpoint in checkpointer.list(None):
         all_threads.add(checkpoint.config['configurable']['thread_id'])
     return list(all_threads)   
 
