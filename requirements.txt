@@ -8,3 +8,4 @@ langgraph-checkpoint-sqlite
 python-dotenv
 langsmith
 langchain-groq
+langchain-community
