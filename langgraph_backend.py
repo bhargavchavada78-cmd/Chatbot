@@ -19,7 +19,7 @@ from langchain_core.messages import BaseMessage
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph.message import add_messages
 import sqlite3
-search_tool =  DuckDuckGoSearch(region = "us-en")
+search_tool =  DuckDuckGoSearchRun(region = "us-en")
 def calculator(first_num : float,second_num : float,operation : str) -> dict:
     """
     Perform a basic arithmatic operation on two numbers.
