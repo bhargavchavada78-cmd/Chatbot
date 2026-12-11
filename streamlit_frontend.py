@@ -11,7 +11,7 @@ os.environ["LANGSMITH_PROJECT"] = st.secrets["LANGSMITH_PROJECT"]
 
 from langgraph_backend import chatbot
 import streamlit as st
-from langgraph_backend import chatbot, retriev_all_thread
+from langgraph_backend import chatbot,  retrieve_all_threads
 from langchain_core.messages import HumanMessage, AIMessage
 import uuid
 
