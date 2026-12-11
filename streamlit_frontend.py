@@ -115,6 +115,5 @@ if user_input:
         'content': ai_messages
     })
 
-        'content': ai_messages
-    })
+        
 
