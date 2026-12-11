@@ -3,15 +3,6 @@ import os
 import getpass
 from groq import Groq
 from langchain_groq import ChatGroq
-
-
-llm = ChatGroq(
-    model="openai/gpt-oss-120b",
-    temperature= 0,
-    api_key = st.secrets["GROQ_API_KEY"]
-)
-
-
 from langgraph.graph import StateGraph, START, END
 from typing import TypedDict, Annotated
 from langchain_core.messages import BaseMessage, HumanMessage
@@ -26,6 +17,14 @@ import sqlite3
 import requests
 
 load_dotenv()
+
+#1. LLM
+llm = ChatGroq(
+    model="openai/gpt-oss-120b",
+    temperature= 0,
+    api_key = st.secrets["GROQ_API_KEY"]
+)
+
 
 
 # 2. Tools
