@@ -13,7 +13,7 @@ from langgraph_backend import (
 )
 import streamlit as st
 from langgraph_backend import chatbot,  retrieve_all_threads
-from langchain_core.messages import HumanMessage, AIMessage
+from langchain_core.messages import HumanMessage, AIMessage, ToolMessage
 import uuid
 
 # **************************************** utility functions *************************
