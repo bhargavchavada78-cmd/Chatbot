@@ -1,5 +1,8 @@
 streamlit
 streamlit
+ddgs
+duckduckgo-search
+langchain-community
 groq
 langchain
 langchain-core
