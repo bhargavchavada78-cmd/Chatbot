@@ -47,7 +47,7 @@ def ingest_pdf(file_bytes: bytes, thread_id: str, filename: Optional[str] = None
     """
     if not file_bytes:
         raise ValueError("No bytes received for ingestion.")
-    with tempfile.NamedTemporaryFile(delet=False, suffix = ".pdf") as temp_file:
+    with tempfile.NamedTemporaryFile(delete=False, suffix = ".pdf") as temp_file:
         temp_file.write(file_bytes)
         temp_path = temp_file.name
 
