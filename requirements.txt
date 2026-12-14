@@ -1,4 +1,7 @@
 streamlit
+langchain-huggingface
+sentence-transformers
+faiss-cpu
 streamlit
 ddgs
 duckduckgo-search
