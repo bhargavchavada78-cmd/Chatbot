@@ -24,7 +24,8 @@ llm = ChatGroq(
     temperature= 0,
     api_key = st.secrets["GROQ_API_KEY"]
 )
-
+_THREAD_RETRIEVERS: Dict[str, Any] = {}
+_THREAD_METADATA: Dict[str, dict] = {}
 
 def _get_retriever(thread_id : Optional[str]):
      """Fetch the retriever for a thread if available."""
