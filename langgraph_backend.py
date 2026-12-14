@@ -1,6 +1,13 @@
 import streamlit as st
 import os
 import getpass
+from typing import TypedDict, Annotated, Dict, Any, Optional
+import tempfile
+
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.vectorstores import FAISS
+from langchain_huggingface import HuggingFaceEmbeddings
 from groq import Groq
 from langchain_groq import ChatGroq
 from langgraph.graph import StateGraph, START, END
@@ -33,14 +40,14 @@ def _get_retriever(thread_id : Optional[str]):
         return _THREAD_RETRIEVERS[thread_id]
     return None
     
-def ingest_pdf(files_bytes: bytes, thread_id: str, filename: Optional[str] = None) -> dict:
+def ingest_pdf(file_bytes: bytes, thread_id: str, filename: Optional[str] = None) -> dict:
     """
     Build a FAISS retriever for the uploaded pdf and store it for the thread.
     Retuns a summary dict that can be surfaced in the UI.
     """
     if not file_bytes:
         raise ValueError("No bytes received for ingestion.")
-    with tempfile.NamedTemporaryFile(delet=False, suffix = " .pdf") as temp_file:
+    with tempfile.NamedTemporaryFile(delet=False, suffix = ".pdf") as temp_file:
         temp_file.write(file_bytes)
         temp_path = temp_file.name
 
