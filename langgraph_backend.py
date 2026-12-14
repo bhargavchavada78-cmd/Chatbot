@@ -31,6 +31,10 @@ llm = ChatGroq(
     temperature= 0,
     api_key = st.secrets["GROQ_API_KEY"]
 )
+
+embeddings = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2"
+)
 _THREAD_RETRIEVERS: Dict[str, Any] = {}
 _THREAD_METADATA: Dict[str, dict] = {}
 
@@ -40,9 +44,6 @@ def _get_retriever(thread_id : Optional[str]):
         return _THREAD_RETRIEVERS[thread_id]
     return None
 
-embeddings = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
-)
     
 def ingest_pdf(file_bytes: bytes, thread_id: str, filename: Optional[str] = None) -> dict:
     """
