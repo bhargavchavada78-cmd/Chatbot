@@ -23,6 +23,7 @@ llm = ChatGroq(
     model="openai/gpt-oss-120b",
     temperature= 0,
     api_key = st.secrets["GROQ_API_KEY"]
+)
 
 
 def _get_retriever(thread_id : Optional[str]):
