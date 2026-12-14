@@ -37,6 +37,8 @@ embeddings = HuggingFaceEmbeddings(
 )
 _THREAD_RETRIEVERS: Dict[str, Any] = {}
 _THREAD_METADATA: Dict[str, dict] = {}
+def thread_document_metadata(thread_id: str) -> dict:
+    return _THREAD_METADATA.get(str(thread_id), {})
 
 def _get_retriever(thread_id : Optional[str]):
     """Fetch the retriever for a thread if available."""
